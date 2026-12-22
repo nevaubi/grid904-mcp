@@ -1,0 +1,27 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.grid904.api/grid904",
+  "title": "Grid904",
+  "description": "SEC filings, banks, energy and AI compute prices. Free MCP discovery. Pay per API call in x402 USDC.",
+  "version": "0.4.0",
+  "websiteUrl": "https://api.grid904.com",
+  "icons": [
+    {
+      "src": "https://api.grid904.com/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "192x192"
+      ]
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://api.grid904.com/mcp"
+    }
+  ],
+  "repository": {
+    "url": "https://github.com/nevaubi/grid904-mcp",
+    "source": "github"
+  }
+}
