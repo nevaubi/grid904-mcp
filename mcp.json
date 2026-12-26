@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "grid904": {
+      "type": "http",
+      "url": "https://api.grid904.com/mcp"
+    }
+  }
+}

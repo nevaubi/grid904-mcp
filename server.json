@@ -2,16 +2,14 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "com.grid904.api/grid904",
   "title": "Grid904",
-  "description": "SEC filings, banks, energy and AI compute prices. Free MCP discovery. Pay per API call in x402 USDC.",
-  "version": "0.4.0",
+  "description": "SEC filings, AI costs and market data. Free discovery, paid analysis and change feeds via x402.",
+  "version": "0.5.0",
   "websiteUrl": "https://api.grid904.com",
   "icons": [
     {
       "src": "https://api.grid904.com/icon.png",
       "mimeType": "image/png",
-      "sizes": [
-        "192x192"
-      ]
+      "sizes": ["192x192"]
     }
   ],
   "remotes": [
