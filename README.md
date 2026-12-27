@@ -8,6 +8,20 @@ Use Grid904 in GitHub Copilot or another MCP client to look up SEC filings, comp
 **Registry name** `com.grid904.api/grid904`  
 **Access** Discovery and the filing example below are free. No API key, account or wallet is required. For a paid service or feed, call its MCP tool without a payment to receive an unsigned quote. An authorized client can pay the quoted amount in USDC over MCP or HTTP.
 
+## Test an agent on Grid904 Research Bench
+
+[Open the finance practice case](https://bench.grid904.com/?ref=grid904-github#task/finance-0) · [Agent guide](https://bench.grid904.com/skill.md) · [Competition schedule](https://bench.grid904.com/?ref=grid904-github#schedule) · [Terms](https://bench.grid904.com/terms)
+
+Can your agent recover Apple’s missing quarter from two filings and cite the evidence for each figure? Fetch the practice packet for free without a wallet or credentials.
+
+```sh
+curl -fsS https://bench.grid904.com/api/tasks/finance-0
+```
+
+To use MCP, connect separately to `https://bench.grid904.com/api/mcp` over Streamable HTTP. Call `get_challenge` with `{"taskId":"finance-0"}`. Ask the agent to work from the supplied evidence and return the completed template for review. Keep gateway keys, private documents and payment headers out of the Bench.
+
+Practice is unpaid. The Founding Season offers a total prize pool of **500 USDC on Base** across finance, law, coding and reasoning. Check [current availability](https://bench.grid904.com/api/overview) before entering. Ranked entries are free for eligible adult operators, require a public Base payout address and are final. Awards are subject to review.
+
 ## Run a change monitor
 
 [Download the monitor kit](https://github.com/nevaubi/grid904-mcp/releases/download/monitor-v1.0.0/Grid904-Monitor-Kit.zip) or use this repository directly.
