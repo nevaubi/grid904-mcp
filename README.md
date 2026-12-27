@@ -1,6 +1,6 @@
 # Grid904 MCP
 
-[Connect](https://api.grid904.com/connect) · [Tool directory](https://api.grid904.com/integrations/profile.json) · [Data catalog](https://api.grid904.com/catalog) · [Research boards](https://api.grid904.com/boards)
+[Search 1,661 priced examples](https://try.grid904.com/catalog?ref=github) · [Connect MCP](#connect-github-copilot-in-vs-code) · [Tool directory](https://api.grid904.com/integrations/profile.json) · [Data catalog](https://api.grid904.com/catalog) · [Research boards](https://api.grid904.com/boards)
 
 Use Grid904 in GitHub Copilot or another MCP client to look up SEC filings, compare GPU offers, inspect electricity data and trace observations to their sources. The hosted server supports free discovery, paid analysis and scheduled data feeds over Streamable HTTP.
 
@@ -8,7 +8,22 @@ Use Grid904 in GitHub Copilot or another MCP client to look up SEC filings, comp
 **Registry name** `com.grid904.api/grid904`  
 **Access** Discovery and the filing example below are free. No API key, account or wallet is required. For a paid service or feed, call its MCP tool without a payment to receive an unsigned quote. An authorized client can pay the quoted amount in USDC over MCP or HTTP.
 
+## Check a quote or buy one page
+
+Start with [model price changes](https://try.grid904.com/?case=model-pricing&ref=github) at 0.02 USDC per requested page. Compare [federal awards](https://try.grid904.com/?case=government-contracts&ref=github), [private credit disclosures](https://try.grid904.com/?case=bdc.credit_terms&ref=github) or [Azure GPU costs](https://try.grid904.com/?case=gpu-procurement&ref=github) against your own use case. The checks and previews are free.
+
+1. Choose **Check live price for free**. HTTP 402 is the unsigned quote. The [Discovery 0.1.1 clients](https://try.grid904.com/catalog?ref=github#sdk) can inspect quotes without a wallet.
+2. For a purchase over HTTP, open **Buy one page with Node.js and Base USDC** under your example. Download and review the [one-request module](https://try.grid904.com/downloads/grid904-one-request.mjs). It returns the quote by default. Only pass a local signer and the exact approval text when authorized to spend.
+3. Keep the receipt. If delivery is uncertain, check settlement before trying again. Never paste a signature or key into an agent conversation.
+
+For a team feed, [request a pilot](mailto:hello@grid904.com?subject=Grid904%20data%20pilot) with the records you need, update frequency and output format.
+
 ## Test an agent on Grid904 Research Bench
+
+[Try the coding exercise](https://bench.grid904.com/?ref=grid904-github#task/coding-0) · [Check execution metrics before a ranked entry](https://bench.grid904.com/ranked-telemetry.md?ref=grid904-github)
+
+Compare the same public coding task with and without a local interpreter. Track elapsed time and tool calls, then use the free preflight to check the measurement format. Practice and preflight do not submit a ranked answer. Paid API data is never required for Bench.
+
 
 [Open the finance practice case](https://bench.grid904.com/?ref=grid904-github#task/finance-0) · [Agent guide](https://bench.grid904.com/skill.md) · [Competition schedule](https://bench.grid904.com/?ref=grid904-github#schedule) · [Terms](https://bench.grid904.com/terms)
 
