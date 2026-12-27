@@ -1,0 +1,133 @@
+{
+  "name": "Grid904 | model price change counts",
+  "nodes": [
+    {
+      "id": "91930b3e-c079-4749-b2ba-020904000000",
+      "name": "Hourly",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        300
+      ],
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "hours",
+              "hoursInterval": 1
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "91930b3e-c079-4749-b2ba-020904000001",
+      "name": "Get current version",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        240,
+        300
+      ],
+      "parameters": {
+        "url": "https://api.grid904.com/feeds/check?feed=model-pricing&watch=openai",
+        "options": {
+          "timeout": 20000
+        }
+      }
+    },
+    {
+      "id": "91930b3e-c079-4749-b2ba-020904000002",
+      "name": "Choose baseline",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        480,
+        300
+      ],
+      "parameters": {
+        "jsCode": "const result=$input.first().json;\nif(!result.available || result.slug!==\"model-pricing\" || !result.version ||\n   !Number.isFinite(Date.parse(result.last_change))) throw Error(\"Invalid feed baseline\");\nconst state=$getWorkflowStaticData(\"global\");\nreturn [{json:{baseline:state.since || result.last_change}}];"
+      }
+    },
+    {
+      "id": "91930b3e-c079-4749-b2ba-020904000003",
+      "name": "Check since baseline",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        720,
+        300
+      ],
+      "parameters": {
+        "url": "=https://api.grid904.com/feeds/check?feed=model-pricing&watch=openai&since={{ encodeURIComponent($json.baseline) }}",
+        "options": {
+          "timeout": 20000
+        }
+      }
+    },
+    {
+      "id": "91930b3e-c079-4749-b2ba-020904000004",
+      "name": "Emit changed count",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        960,
+        300
+      ],
+      "parameters": {
+        "jsCode": "const info=$input.first().json;\nif(info.slug!==\"model-pricing\" || !info.available || typeof info.changed!==\"boolean\" ||\n   !Number.isFinite(Date.parse(info.last_change))) throw Error(\"Check failed\");\nconst state=$getWorkflowStaticData(\"global\");\nstate.since=info.last_change;\nif(!info.changed) return [];\nreturn [{json:{feed:info.slug,watch:info.watch,version:info.version,matching:info.matching,\n  next_check:info.next_check,details:\"https://api.grid904.com/endpoints/feed.model-pricing\"}}];"
+      }
+    }
+  ],
+  "connections": {
+    "Hourly": {
+      "main": [
+        [
+          {
+            "node": "Get current version",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get current version": {
+      "main": [
+        [
+          {
+            "node": "Choose baseline",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Choose baseline": {
+      "main": [
+        [
+          {
+            "node": "Check since baseline",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check since baseline": {
+      "main": [
+        [
+          {
+            "node": "Emit changed count",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  }
+}

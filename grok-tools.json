@@ -1,0 +1,11 @@
+{
+  "type": "mcp",
+  "server_url": "https://api.grid904.com/mcp",
+  "server_label": "grid904",
+  "allowed_tools": [
+    "list_change_feeds",
+    "get_feed_status",
+    "check_feed_updates",
+    "estimate_agent_cost"
+  ]
+}
