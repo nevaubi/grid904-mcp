@@ -8,6 +8,40 @@ Use Grid904 in GitHub Copilot or another MCP client to look up SEC filings, comp
 **Registry name** `com.grid904.api/grid904`  
 **Access** Discovery and the filing example below are free. No API key, account or wallet is required. For a paid service or feed, call its MCP tool without a payment to receive an unsigned quote. An authorized client can pay the quoted amount in USDC over MCP or HTTP.
 
+## Run a change monitor
+
+[Download the monitor kit](https://github.com/nevaubi/grid904-mcp/releases/download/monitor-v1.0.0/Grid904-Monitor-Kit.zip) or use this repository directly.
+
+Use Node 24.2 or later. No dependencies or credentials are needed for these checks.
+
+```sh
+node monitor.mjs sec-watchlist ORCL
+node monitor.mjs model-pricing openai --snapshot
+node --test
+```
+
+The first command establishes a baseline. Run again at the reported next check time to see net changes. The second requests a current snapshot count and an unsigned price only when records match. The snapshot flag only applies to a fresh watch. The CLI never pays. The SEC feed covers a fixed panel and watch terms are substring filters. A filing amendment can have a new accession. Keep it separate from the original.
+
+- **Grok** · Use [the remote MCP tool](grok-tools.json) as an entry in the Responses API tools array. Its four permitted tools only support discovery and estimates.
+- **OpenClaw** · Review [the skill](SKILL.md), then copy the file to `skills/grid904/SKILL.md` in your OpenClaw workspace.
+- **n8n** · Import [the inactive workflow](n8n-model-prices.json), add a destination after the final node and activate it when ready. It stores a baseline after successful scheduled executions, emits changed counts and never buys pages. Manual runs do not persist the production baseline. Run one instance at a time.
+- **Research** · [Power delivery](https://api.grid904.com/power-delivery) · [Model prices](https://api.grid904.com/workflows#model-price-watch) · [SEC](https://api.grid904.com/workflows#sec-filing-watch) · [Credit](https://api.grid904.com/workflows#private-credit-review) · [GPU costs](https://api.grid904.com/workflows#gpu-economics)
+
+### Optional paid export for application developers
+
+```js
+import {monitor} from "./monitor.mjs";
+// An application-supplied callback must confirm each purchase and return a signed
+// x402 v2 payload or null. Do not pass a private key or submit the request twice.
+export const exportOne = authorize => monitor({
+  feed:"model-pricing", watch:"openai", capMicros:20000, authorize
+});
+```
+
+A run redeems at most one page. 20,000 micro-USDC is 0.02 USDC. Apply any daily or team budget in your authorizer. Only the pinned Base USDC exact offer and matching resource are eligible. A wallet or merchant change requires review. Never automatically approve a challenge. This example does not create a subscription.
+
+Use a persistent private working directory. Each exact filter has its own cursor under `.grid904`. A successful paid page is saved locally before cursor advancement. Deduplicate exports by delivery ID. When more is true, use a new, separately authorized invocation for the next page. On uncertain settlement the pending marker blocks another payment. Reconcile the wallet receipt and any page or review file before recovering a pending state or abandoned lock. If a version expires, record the gap and choose a fresh baseline in a new directory. Keep state and exports out of source control.
+
 ## Connect GitHub Copilot in VS Code
 
 1. Open the Command Palette and run **MCP: Add Server**.
